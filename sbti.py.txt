@@ -1,0 +1,56 @@
+def sbti_test():
+    questions = [
+        "1. 闹钟响了？\nA 立刻起 B 赖床 C 刷会儿手机",
+        "2. 朋友约你？\nA 积极安排 B 能不去就不去 C 看心情",
+        "3. 遇到难题？\nA 死磕 B 摆烂 C 找人帮忙",
+        "4. 平时状态？\nA 精神饱满 B 只想躺 C 表面正常",
+        "5. 别人内卷？\nA 跟着卷 B 无所谓 C 焦虑但不动",
+        "6. 消息回复？\nA 秒回 B 已读不回 C 有空再回",
+        "7. 花钱习惯？\nA 精打细算 B 开心就好 C 偶尔冲动",
+        "8. 对未来？\nA 有规划 B 迷茫 C 活着就行",
+        "9. 被吐槽？\nA 当场反驳 B 不在意 C 默默生气",
+        "10. 周末？\nA 出门 B 宅家 C 一半一半",
+        "11. 做事？\nA 按计划 B 随心所欲 C 经常打乱",
+        "12. 压力？\nA 变动力 B 想逃避 C 假装没事",
+        "13. 觉得自己？\nA 聪明 B 普通 C 有点慢",
+        "14. 感情态度？\nA 主动 B 冷淡 C 顺其自然",
+        "15. 现在状态？\nA 积极 B 摆烂 C 内心脆弱"
+    ]
+
+    answers = []
+    print("===== SBTI 恶搞人格测试 =====")
+    for q in questions:
+        while True:
+            ans = input(q + "\n你的选择（A/B/C）：").strip().upper()
+            if ans in ["A", "B", "C"]:
+                answers.append(ans)
+                break
+            else:
+                print("请输入 A/B/C")
+
+    a = answers.count("A")
+    b = answers.count("B")
+    c = answers.count("C")
+
+    e_or_i = "E" if a > b else "I"
+    s_or_f = "S" if a + c > b else "F"
+    t_or_b = "T" if a > c else "B"
+    j_or_p = "J" if a + b > c else "P"
+    code = f"{e_or_i}{s_or_f}{t_or_b}{j_or_p}"
+
+    types = {
+        "ISBP": "吗喽（佛系打工人）",
+        "IFJP": "死者（精神已死）",
+        "ESTJ": "草者（嘴硬心软）",
+        "ESBP": "尤物（显眼包）",
+        "ISTP": "孤儿（独自美丽）",
+        "ESFJ": "ATM-er（总在付出）",
+    }
+    personality = types.get(code, f"特殊型 {code}")
+
+    print("\n===== 你的 SBTI 结果 =====")
+    print(f"人格代码：{code}")
+    print(f"身份：{personality}")
+
+if __name__ == "__main__":
+    sbti_test()
